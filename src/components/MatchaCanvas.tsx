@@ -80,7 +80,9 @@ export default function MatchaCanvas() {
       img.onload = () => {
         loadedCount++;
         setLoaded(loadedCount);
-        if (loadedCount === FRAME_COUNT) {
+        // Allow the user to enter the site after just the first few frames load.
+        // The remaining frames will seamlessly load in the background.
+        if (loadedCount >= Math.min(10, FRAME_COUNT)) {
           setIsReady(true);
         }
       };
@@ -146,7 +148,9 @@ function ScrollExperience({ images }: { images: HTMLImageElement[] }) {
       );
       
       const img = images[frameIndex];
-      if (!img) return;
+      // If the image hasn't finished loading in the background yet, 
+      // we just skip drawing and leave the previous frame on screen (prevents black flashing)
+      if (!img || !img.complete) return;
 
       // Fill background
       ctx.fillStyle = "#050505";
@@ -156,9 +160,9 @@ function ScrollExperience({ images }: { images: HTMLImageElement[] }) {
       const containScale = Math.min(canvas.width / img.width, canvas.height / img.height);
       const coverScale = Math.max(canvas.width / img.width, canvas.height / img.height);
       
-      // Dial back the cover scale slightly (85%) so the flying liquid on the sides 
-      // isn't cropped out on smaller screens, but ensure it never goes below contain scale.
-      const scale = Math.max(containScale, coverScale * 0.85);
+      // Dial back the cover scale further (65%) so the liquid splash is fully visible 
+      // and the overall size is smaller on mobile screens.
+      const scale = Math.max(containScale, coverScale * 0.65);
       const x = (canvas.width / 2) - (img.width / 2) * scale;
       const y = (canvas.height / 2) - (img.height / 2) * scale;
 
