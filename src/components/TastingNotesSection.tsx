@@ -28,9 +28,10 @@ export default function TastingNotesSection() {
     offset: ["start end", "end start"]
   });
 
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 50]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  // Parallax offsets that spread out to prevent overlapping on any device
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [0, 0]);
 
   return (
     <section 

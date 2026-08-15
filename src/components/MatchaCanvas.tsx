@@ -44,14 +44,14 @@ const TextBeat: React.FC<TextBeatProps> = ({ title, subtitle, scrollY, start, en
       className={`absolute inset-0 flex flex-col pointer-events-none ${alignClass}`}
     >
       <div className={`flex flex-col ${align === "center" ? "items-center" : align === "left" ? "items-start" : "items-end"} max-w-2xl`}>
-        <h2 className="text-7xl md:text-9xl font-bold tracking-tight text-white/90 mb-4 drop-shadow-2xl">
+        <h2 className="text-4xl sm:text-5xl md:text-9xl font-bold tracking-tight text-white/90 mb-4 drop-shadow-2xl">
           {title.split(" ").map((word, i) => (
             word.toLowerCase() === "matcha" ? 
               <span key={i} className="text-emerald-400"> {word} </span> : 
               <span key={i}> {word} </span>
           ))}
         </h2>
-        <p className="text-xl md:text-2xl text-white/60 font-medium tracking-wide">
+        <p className="text-base sm:text-lg md:text-2xl text-white/60 font-medium tracking-wide">
           {subtitle}
         </p>
         {isCta && (
@@ -152,8 +152,13 @@ function ScrollExperience({ images }: { images: HTMLImageElement[] }) {
       ctx.fillStyle = "#050505";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // "contain" scaling logic
-      const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+      // Calculate both contain and cover scales
+      const containScale = Math.min(canvas.width / img.width, canvas.height / img.height);
+      const coverScale = Math.max(canvas.width / img.width, canvas.height / img.height);
+      
+      // Dial back the cover scale slightly (85%) so the flying liquid on the sides 
+      // isn't cropped out on smaller screens, but ensure it never goes below contain scale.
+      const scale = Math.max(containScale, coverScale * 0.85);
       const x = (canvas.width / 2) - (img.width / 2) * scale;
       const y = (canvas.height / 2) - (img.height / 2) * scale;
 
